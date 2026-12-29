@@ -6,16 +6,18 @@
   <link rel="stylesheet" href="bento.css" />
   <style>
     .layout{display:grid;grid-template-columns:220px 1fr 200px;gap:14px;height:72vh}
-    .panel{border:2px solid #111;border-radius:18px;padding:12px;overflow:auto;background:#fff}
+    .panel{border:1px solid rgba(18,19,26,.14);border-radius:18px;padding:12px;overflow:auto;background:#fff}
     .rooms button{display:block;width:100%;text-align:left;margin-bottom:6px}
-    .rooms button.active{background:#3b5bfd;color:#fff}
+    .rooms button.active{background:var(--accent);color:#fff}
     #msgs{display:flex;flex-direction:column;gap:8px}
-    .msg{max-width:75%;border:2px solid #111;border-radius:14px;padding:8px 12px;background:#f6f6f6}
+    .msg{max-width:75%;border:1px solid rgba(18,19,26,.14);border-radius:14px;padding:8px 12px;background:#f6f6f6}
     .msg.me{align-self:flex-end;background:#b6f23c}.msg b{font-size:12px}.msg time{font-size:11px;color:#555;margin-left:6px}
     .chat{display:flex;flex-direction:column}.chat #msgs{flex:1;overflow:auto;padding-right:6px}
     #typing{height:18px;font-size:13px;color:#555}
     @media(max-width:800px){.layout{grid-template-columns:1fr;height:auto}.panel{max-height:60vh}}
   </style>
+  <meta name="theme-color" content="#0891b2" />
+  <style>:root{--accent:#0891b2}</style>
 </head>
 <body>
 <main class="page">
@@ -42,6 +44,7 @@
       <div class="panel"><span class="label">ONLINE</span><div id="online" style="margin-top:8px"></div></div>
     </div>
   </section>
+  <footer class="foot"><span>Realtime Chat · built by <a href="https://github.com/shritej1808">Shritej KV</a></span><a href="https://github.com/shritej1808/realtime-chat" target="_blank" rel="noopener">Source on GitHub →</a></footer>
 </main>
 <script type="module" src="app.js"></script>
 </body>

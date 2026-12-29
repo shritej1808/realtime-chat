@@ -18,7 +18,7 @@ $("authForm").onclick = async (e) => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData($("authForm")));
   try {
-    const r = await api(`/api/auth/${mode}`, { method: "POST", body: JSON.stringify(f) });
+    const r = await api(`api/auth/${mode}`, { method: "POST", body: JSON.stringify(f) });
     token = r.token; me = r.username;
     sessionStorage.setItem("chat-token", token); sessionStorage.setItem("chat-user", me);
     start();
@@ -30,7 +30,8 @@ function logout() { sessionStorage.clear(); location.reload(); }
 function start() {
   $("auth").style.display = "none"; $("app").style.display = ""; $("logout").style.display = "";
   $("me").textContent = "@" + me;
-  stomp = new Stomp(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
+  const wsUrl = new URL("ws", location.href); wsUrl.protocol = location.protocol === "https:" ? "wss:" : "ws:";
+  stomp = new Stomp(wsUrl.href);
   stomp.connect({ Authorization: "Bearer " + token }, async () => {
     stomp.subscribe("/user/queue/errors", (e) => ($("err").textContent = e.error));
     await loadRooms();
@@ -38,7 +39,7 @@ function start() {
 }
 
 async function loadRooms() {
-  const rooms = await api("/api/rooms");
+  const rooms = await api("api/rooms");
   $("rooms").innerHTML = rooms.map((r) => `<button class="pill ${room === r.id ? "active" : ""}" data-id="${r.id}" data-name="${esc(r.name)}">#${esc(r.name)} <small>${r.online || ""}</small></button>`).join("");
   $("rooms").querySelectorAll("button").forEach((b) => (b.onclick = () => join(Number(b.dataset.id), b.dataset.name)));
   if (room == null && rooms.length) join(rooms[0].id, rooms[0].name);
@@ -47,7 +48,7 @@ async function loadRooms() {
 async function join(id, name) {
   unsubs.forEach((u) => u()); unsubs = [];
   room = id; $("roomTitle").textContent = "#" + name; $("msgs").innerHTML = ""; $("err").textContent = "";
-  (await api(`/api/rooms/${id}/messages?limit=50`)).forEach(render);
+  (await api(`api/rooms/${id}/messages?limit=50`)).forEach(render);
   unsubs.push(stomp.subscribe(`/topic/rooms/${id}`, (m) => { render(m); $("typing").textContent = ""; }));
   unsubs.push(stomp.subscribe(`/topic/rooms/${id}/presence`, (p) => ($("online").innerHTML = p.online.map((u) => `<div><span class="chip ok">●</span> ${esc(u)}</div>`).join(""))));
   unsubs.push(stomp.subscribe(`/topic/rooms/${id}/typing`, (t) => {
@@ -76,7 +77,7 @@ $("send").onsubmit = (e) => {
 $("text").oninput = () => { if (Date.now() - lastTyping > 2000 && room != null) { lastTyping = Date.now(); stomp.send(`/app/rooms/${room}/typing`, {}); } };
 $("newRoom").onsubmit = async (e) => {
   e.preventDefault();
-  try { const r = await api("/api/rooms", { method: "POST", body: JSON.stringify({ name: e.target.name.value }) }); e.target.reset(); room = null; await loadRooms(); join(r.id, r.name); }
+  try { const r = await api("api/rooms", { method: "POST", body: JSON.stringify({ name: e.target.name.value }) }); e.target.reset(); room = null; await loadRooms(); join(r.id, r.name); }
   catch (err) { $("err").textContent = err.message; }
 };
 if (token) start();
