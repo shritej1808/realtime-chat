@@ -23,7 +23,7 @@ public class SecurityConfig {
         http.csrf(c -> c.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
-                    .requestMatchers("/", "/index.html", "/app.js", "/stomp.js", "/bento.css", "/favicon.ico", "/ws/**", "/api/auth/**", "/actuator/health", "/error").permitAll()
+                    .requestMatchers("/", "/index.html", "/*.js", "/*.css", "/favicon.ico", "/ws/**", "/api/auth/**", "/actuator/health", "/error").permitAll()
                     .anyRequest().authenticated())
             .oauth2ResourceServer(o -> o.jwt(j -> j.decoder(jwt.decoder())));
         return http.build();

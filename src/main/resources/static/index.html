@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="chat">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Realtime Chat</title>
+  <meta name="color-scheme" content="light dark" />
   <link rel="stylesheet" href="bento.css" />
+  <script src="theme.js"></script>
   <style>
     .layout{display:grid;grid-template-columns:220px 1fr 200px;gap:14px;height:72vh}
-    .panel{border:1px solid rgba(18,19,26,.14);border-radius:18px;padding:12px;overflow:auto;background:#fff}
+    .panel{border:1px solid var(--line);border-radius:18px;padding:12px;overflow:auto;background:var(--surface);backdrop-filter:blur(10px)}
     .rooms button{display:block;width:100%;text-align:left;margin-bottom:6px}
-    .rooms button.active{background:var(--accent);color:#fff}
+    .rooms button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
     #msgs{display:flex;flex-direction:column;gap:8px}
-    .msg{max-width:75%;border:1px solid rgba(18,19,26,.14);border-radius:14px;padding:8px 12px;background:#f6f6f6}
-    .msg.me{align-self:flex-end;background:#b6f23c}.msg b{font-size:12px}.msg time{font-size:11px;color:#555;margin-left:6px}
+    .msg{max-width:75%;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--bubble);color:var(--bubble-ink);border-bottom-left-radius:4px}
+    .msg.me{align-self:flex-end;background:var(--bubble-me);color:var(--bubble-me-ink);border-color:transparent;border-bottom-left-radius:14px;border-bottom-right-radius:4px}.msg.me time{color:inherit;opacity:.75}.msg b{font-size:12px}.msg time{font-size:11px;color:var(--muted);margin-left:6px}
     .chat{display:flex;flex-direction:column}.chat #msgs{flex:1;overflow:auto;padding-right:6px}
-    #typing{height:18px;font-size:13px;color:#555}
+    #typing{height:18px;font-size:13px;color:var(--muted)}
     @media(max-width:800px){.layout{grid-template-columns:1fr;height:auto}.panel{max-height:60vh}}
   </style>
   <meta name="theme-color" content="#0891b2" />
