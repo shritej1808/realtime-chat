@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Realtime Chat</title>
+  <link rel="stylesheet" href="bento.css" />
+  <style>
+    .layout{display:grid;grid-template-columns:220px 1fr 200px;gap:14px;height:72vh}
+    .panel{border:2px solid #111;border-radius:18px;padding:12px;overflow:auto;background:#fff}
+    .rooms button{display:block;width:100%;text-align:left;margin-bottom:6px}
+    .rooms button.active{background:#3b5bfd;color:#fff}
+    #msgs{display:flex;flex-direction:column;gap:8px}
+    .msg{max-width:75%;border:2px solid #111;border-radius:14px;padding:8px 12px;background:#f6f6f6}
+    .msg.me{align-self:flex-end;background:#b6f23c}.msg b{font-size:12px}.msg time{font-size:11px;color:#555;margin-left:6px}
+    .chat{display:flex;flex-direction:column}.chat #msgs{flex:1;overflow:auto;padding-right:6px}
+    #typing{height:18px;font-size:13px;color:#555}
+    @media(max-width:800px){.layout{grid-template-columns:1fr;height:auto}.panel{max-height:60vh}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span> Realtime Chat</div>
+    <div class="row"><span class="chip" id="me">signed out</span><button class="pill" id="logout" style="display:none">Sign out</button></div>
+  </header>
+  <section id="auth" class="card" style="max-width:460px">
+    <h2>Join the conversation</h2>
+    <form id="authForm" class="row">
+      <input name="username" placeholder="username" required pattern="[A-Za-z0-9_.\-]{3,32}" />
+      <input name="password" type="password" placeholder="password (8+ chars)" required minlength="8" />
+      <button class="pill dark" data-mode="login">Sign in</button><button class="pill" data-mode="register">Register</button>
+    </form>
+    <p id="authErr" class="err"></p>
+  </section>
+  <section id="app" style="display:none">
+    <div class="layout">
+      <div class="panel rooms"><span class="label">ROOMS</span><div id="rooms" style="margin-top:8px"></div>
+        <form id="newRoom" class="row" style="margin-top:10px"><input name="name" placeholder="new-room" style="width:110px" /><button class="pill">+</button></form></div>
+      <div class="panel chat"><h2 id="roomTitle" style="margin:0 0 8px">#general</h2><div id="msgs"></div><div id="typing"></div>
+        <form id="send" class="row"><input id="text" autocomplete="off" placeholder="Message…" style="flex:1" maxlength="2000" /><button class="pill dark">Send</button></form>
+        <p id="err" class="err"></p></div>
+      <div class="panel"><span class="label">ONLINE</span><div id="online" style="margin-top:8px"></div></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

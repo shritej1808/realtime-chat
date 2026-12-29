@@ -1,0 +1,5 @@
+spring:
+  datasource.url: jdbc:h2:mem:chat-${random.uuid};DB_CLOSE_DELAY=-1
+  jpa.hibernate.ddl-auto: create-drop
+chat:
+  rate-limit: { messages: 3, per-seconds: 60 }
